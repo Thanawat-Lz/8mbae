@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 8 Months</title>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Itim', cursive;
+            /* สีพื้นหลังพาสเทล ไล่สีสวยๆ */
+            background: linear-gradient(to top, #fad0c4 0%, #ffd1ff 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+            max-width: 420px;
+            position: relative;
+            border: 4px solid #fff;
+        }
+
+        h1 { color: #ff6b81; margin-bottom: 10px; font-size: 2rem; }
+        h2 { color: #a29bfe; margin-bottom: 20px; font-size: 1.5rem; }
+        p { color: #636e72; font-size: 1.2rem; line-height: 1.6; margin-bottom: 25px; }
+
+        /* หัวใจดุ๊กดิ๊ก */
+        .heart-icon {
+            font-size: 60px;
+            color: #ff4757;
+            animation: beat 1s infinite;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* ปุ่มกด */
+        .btn {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-family: 'Itim', cursive;
+            box-shadow: 0 5px 15px rgba(255, 105, 135, 0.3);
+            transition: 0.3s;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(255, 105, 135, 0.5); }
+
+        /* สไตล์รูปภาพที่ลอยขึ้นมา */
+        .floating-img {
+            position: absolute;
+            bottom: -150px; /* เริ่มต้นใต้จอ */
+            width: 80px; /* ขนาดรูป */
+            height: 80px;
+            object-fit: cover;
+            border-radius: 15px; /* มุมมน */
+            border: 3px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 1;
+            animation: floatUp linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { bottom: -150px; opacity: 1; transform: translateX(0) rotate(0deg); }
+            100% { bottom: 120vh; opacity: 0; transform: translateX(var(--x-end)) rotate(var(--rot)); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="heart-icon">💖</div>
+        <h1>Happy 8 Months</h1>
+        <h2>Anniversary</h2>
+        <p id="text-msg">
+            8 เดือนแล้วนะอีอ้วนน<br>
+            ขอบคุณที่น่ารักและมีความสุขม้ากก<br>
+            รักอ้วนที่สุดในอินฟินิตี้้!
+        </p>
+        <button class="btn" onclick="startSurprise()">กดตรงนี้สิ</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg"> 
+    </audio>
+
+    <script>
+        // --- ส่วนตั้งค่ารูปภาพ (แก้ตรงนี้!) ---
+        const myImages = [
+            // ใส่ชื่อไฟล์รูปของคุณตรงนี้ (เช่น 'img1.jpg', 'love.png')
+            // ตอนนี้ผมใส่ลิ้งค์รูปการ์ตูนให้ก่อน เพื่อให้คุณเทสได้เลย
+            'pic1.jpg',
+            'pic2.jpg',
+            'pic3.jpg',
+            'pic4.jpg',
+            'pic5.jpg',
+            'pic6.jpg'
+        ];
+
+        function startSurprise() {
+            const btn = document.querySelector('.btn');
+            const msg = document.getElementById('text-msg');
+            const music = document.getElementById('bgMusic');
+
+            // 1. เล่นเพลง
+            // หมายเหตุ: บาง Browser อาจบล็อกถ้าไม่ได้กดปุ่มก่อน
+            music.volume = 0.5; 
+            music.play().catch(error => console.log("ต้องกดปุ่มก่อนเพลงถึงจะเล่น"));
+
+            // 2. เปลี่ยนข้อความ
+            msg.innerHTML = "เย้! <br>เผลอแป๊บเดียว 8 เดือนแล้วนะ ขอบคุณที่เข้ามาเป็นความสดใสในทุกๆ วันของเค้านะ<br>จุ๊บๆ 😘💕";
+            btn.style.display = 'none'; // ซ่อนปุ่มหลังจากกด
+
+            // 3. ปล่อยรูปภาพรัวๆ (จำนวน 50 รูป)
+            let count = 0;
+            const interval = setInterval(() => {
+                createFloatingImage();
+                count++;
+                if(count > 50) clearInterval(interval); // หยุดสร้างเมื่อครบ 50 รูป
+            }, 200); // ปล่อยรูปทุกๆ 0.2 วินาที
+        }
+
+        function createFloatingImage() {
+            const img = document.createElement('img');
+            
+            // สุ่มรูปจากรายการ
+            const randomSrc = myImages[Math.floor(Math.random() * myImages.length)];
+            img.src = randomSrc;
+            img.classList.add('floating-img');
+
+            // สุ่มตำแหน่งเริ่มแนวนอน (0% - 100% ของจอ)
+            img.style.left = Math.random() * 100 + 'vw';
+            
+            // สุ่มขนาดรูป (50px ถึง 120px)
+            const size = Math.random() * 70 + 50;
+            img.style.width = size + 'px';
+            img.style.height = size + 'px';
+
+            // ตั้งค่า Animation (สุ่มทิศทางเอียงซ้ายขวา และการหมุน)
+            const xEnd = (Math.random() - 0.5) * 200 + 'px'; // ลอยเอียงซ้ายหรือขวา
+            const rot = (Math.random() - 0.5) * 360 + 'deg'; // หมุน
+            const duration = Math.random() * 5 + 5 + 's'; // ความเร็วลอย 5-10 วินาที
+
+            img.style.setProperty('--x-end', xEnd);
+            img.style.setProperty('--rot', rot);
+            img.style.animationDuration = duration;
+
+            document.body.appendChild(img);
+
+            // ลบรูปทิ้งเมื่อลอยพ้นจอ (เพื่อไม่ให้เครื่องช้า)
+            setTimeout(() => { img.remove(); }, 10000);
+        }
+    </script>
+</body>
+</html>
